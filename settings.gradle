@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Win10Launcher"
+rootProject.name = "Win10-Lite-Launcher"
 include ':app'
