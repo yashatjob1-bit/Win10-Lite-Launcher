@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0063A6">
+
+    <GridView
+        android:id="@+id/desktopGrid"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/taskbar"
+        android:numColumns="5"
+        android:verticalSpacing="8dp"
+        android:horizontalSpacing="6dp"
+        android:padding="12dp"
+        android:stretchMode="columnWidth"
+        android:gravity="start" />
+
+    <LinearLayout
+        android:id="@+id/startMenu"
+        android:layout_width="300dp"
+        android:layout_height="360dp"
+        android:layout_above="@id/taskbar"
+        android:layout_alignParentStart="true"
+        android:background="#202020"
+        android:orientation="vertical"
+        android:elevation="8dp"
+        android:padding="10dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ALL APPS"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:padding="8dp" />
+
+        <ListView
+            android:id="@+id/startAppList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:divider="#444444"
+            android:dividerHeight="1dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="6dp">
+
+            <Button
+                android:id="@+id/btnRunDialog"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="Run (Win+R)"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnTaskMgr"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="App Manager"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/taskbar"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_alignParentBottom="true"
+        android:background="#171717"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="6dp"
+        android:paddingEnd="8dp">
+
+        <Button
+            android:id="@+id/btnStart"
+            android:layout_width="76dp"
+            android:layout_height="38dp"
+            android:text="⊞ Start"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#0078D7"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnBoostRam"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="6dp"
+            android:text="Refresh RAM"
+            android:textSize="10sp" />
+
+        <Button
+            android:id="@+id/btnGameMode"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="4dp"
+            android:text="Focus View"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/txtRamStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end|center_vertical"
+            android:text="RAM: -- MB"
+            android:textColor="#EEEEEE"
+            android:textSize="10sp"
+            android:paddingEnd="10dp" />
+
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="hh:mm a"
+            android:format24Hour="HH:mm"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+    </LinearLayout>
+</RelativeLayout>
